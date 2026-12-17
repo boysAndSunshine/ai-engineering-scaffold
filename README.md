@@ -24,5 +24,6 @@ ai-engineering-scaffold/
 - 分层约定：[docs/standards/architecture.md](docs/standards/architecture.md)
 - 代码风格：[docs/standards/code-style.md](docs/standards/code-style.md)
 - Git 协作：[docs/standards/git-workflow.md](docs/standards/git-workflow.md)
+- OpenAPI：[docs/standards/openapi.md](docs/standards/openapi.md)
 
 W1 骨架阶段，CI / 组件 / Compose 随周补充。
