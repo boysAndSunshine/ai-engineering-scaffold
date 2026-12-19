@@ -31,5 +31,6 @@ ai-engineering-scaffold/
 ## 验收证据
 
 - [docs/evidence/w1/README.md](docs/evidence/w1/README.md)：W1 检验点核对（三服务 healthy / git 全 conventional / docs 可开）+ 复核命令 + A/B OpenAPI 快照
+- [docs/evidence/w4/README.md](docs/evidence/w4/README.md)：W4 A-F06 多端适配（平台抽象层 / 设计令牌 / 分包 / 三端编译数据 + H5 回归截图 + OpenAPI 快照）
 
 已完成：W1 分层 / 规范 / OpenAPI / Compose 编排。CI（W7）、组件（W14）随周补充。
