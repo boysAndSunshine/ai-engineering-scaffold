@@ -14,6 +14,7 @@ htmlcov/
 .env
 .env.*
 !.env.example
+!.env.*.example
 
 # Node / 前端构建
 node_modules/

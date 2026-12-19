@@ -19,7 +19,7 @@ curl http://127.0.0.1:8000/no-such-route # {"code":404,"message":"Not Found","de
 ## 已内置
 
 - `app/main.py`：`create_app()` 注入 `APP_NAME / APP_VERSION / APP_DESCRIPTION`，注册 `/api/v1` 路由与顶层 `/health`，统一异常处理器（HTTPException → `ErrorResponse`，422 校验错同）
-- `app/core/config.py`：`pydantic-settings` 读取仓库根 `.env`（`REPO_ROOT = parents[3]`，按 `<repo>/backend/` 布局复制后生效）
+- `app/core/config.py`：`pydantic-settings` 读取 `.env` + `.env.<APP_ENV>`（`APP_ENV=development|production`，按 `<repo>/backend/` 布局复制后生效）；`production` 启动期校验密钥（默认 / 过短即拒绝启动，C-F09）
 - `app/schemas/common.py`：`ApiResponse[T]` / `ErrorResponse` / `HealthResponse`
 - `app/api/v1/health.py` + `api/v1/__init__.py`：健康检查路由与 v1 路由聚合
 - `requirements.txt`：最小依赖集
