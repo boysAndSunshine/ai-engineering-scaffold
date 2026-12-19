@@ -6,13 +6,15 @@
 
 ```
 ai-engineering-scaffold/
-├── docs/standards/           # 规范文档（分层 / 代码风格 / Git 协作）
+├── docs/standards/           # 规范文档（分层 / 代码风格 / Git / OpenAPI）
 │   ├── architecture.md
 │   ├── code-style.md
-│   └── git-workflow.md
+│   ├── git-workflow.md
+│   └── openapi.md
+├── docs/evidence/            # 各周验收证据（W1 起）
 ├── templates/backend-fastapi/  # FastAPI 分层骨架模板
 ├── components/               # 可复用组件（W14 抽 3 组件）
-├── docker/                   # Compose 编排（W1D4 起）
+├── docker/                   # Compose 编排（MySQL / Redis / Qdrant）
 ├── .github/workflows/        # CI（W7 起）
 ├── .githooks/                # commit-msg 校验钩子
 ├── .github/PULL_REQUEST_TEMPLATE.md
@@ -26,4 +28,8 @@ ai-engineering-scaffold/
 - Git 协作：[docs/standards/git-workflow.md](docs/standards/git-workflow.md)
 - OpenAPI：[docs/standards/openapi.md](docs/standards/openapi.md)
 
-W1 骨架阶段，CI / 组件 / Compose 随周补充。
+## 验收证据
+
+- [docs/evidence/w1/README.md](docs/evidence/w1/README.md)：W1 检验点核对（三服务 healthy / git 全 conventional / docs 可开）+ 复核命令 + A/B OpenAPI 快照
+
+已完成：W1 分层 / 规范 / OpenAPI / Compose 编排。CI（W7）、组件（W14）随周补充。
