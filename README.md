@@ -39,5 +39,6 @@ ai-engineering-scaffold/
 - [docs/evidence/w5/README.md](docs/evidence/w5/README.md)：W5 A-F07 Markdown+高亮 / A-F11 先体验后登录+JWT / C-F09 环境配置（pytest 33、冒烟与 H5 回归截图、OpenAPI 快照含 auth）
 - [docs/evidence/w6/README.md](docs/evidence/w6/README.md)：W6 A-F08 上传+抽文本（txt/md/pdf/docx、file_ids 注入对话、H5 选择/拖拽+追问截图）/ A-F09 管理后台三页（强制分页、模型配置、4 张后台截图；OpenAPI 17 paths）
 - [docs/evidence/w7/README.md](docs/evidence/w7/README.md)：W7 A-F10 Electron（运行截图 + 快捷键/通知/本地文件桥接）/ C-F05 CI 三仓库 workflow（本地等效 8 步全绿）/ A 回归 35/35 / 135 秒四段演示脚本
+- [docs/evidence/w8/README.md](docs/evidence/w8/README.md)：W8 投递占位（公网 Demo 实测、126.2s 演示样片、简历 A+C 版、A 仓库公开准备与阻塞说明）
 
-已完成：W1 分层 / 规范 / OpenAPI / Compose 编排；C-F09 环境配置模板；C-F05 CI 流水线与分支保护规范（W7）；组件（W14）随周补充。
+已完成：W1 分层 / 规范 / OpenAPI / Compose 编排；C-F09 环境配置模板；C-F05 CI 流水线与分支保护规范（W7）；投递材料（W8，A+C）；组件（W14）随周补充。
