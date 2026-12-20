@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  template-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: templates/backend-fastapi
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.13"
+      - name: Install dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -r requirements.txt pytest httpx
+      - name: Run template tests
+        run: python -m pytest -q
+
+  compose-config:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Validate docker compose
+        run: docker compose -f docker/docker-compose.yml config -q
+
+  standards-check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Ensure required standard docs exist
+        run: |
+          for f in docs/standards/architecture.md docs/standards/code-style.md docs/standards/git-workflow.md docs/standards/openapi.md docs/standards/environment-config.md docs/standards/ci.md; do
+            test -f "$f" || { echo "missing $f"; exit 1; }
+          done
