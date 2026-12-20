@@ -35,5 +35,6 @@ ai-engineering-scaffold/
 - [docs/evidence/w1/README.md](docs/evidence/w1/README.md)：W1 检验点核对（三服务 healthy / git 全 conventional / docs 可开）+ 复核命令 + A/B OpenAPI 快照
 - [docs/evidence/w4/README.md](docs/evidence/w4/README.md)：W4 A-F06 多端适配（平台抽象层 / 设计令牌 / 分包 / 三端编译数据 + H5 回归截图 + OpenAPI 快照）
 - [docs/evidence/w5/README.md](docs/evidence/w5/README.md)：W5 A-F07 Markdown+高亮 / A-F11 先体验后登录+JWT / C-F09 环境配置（pytest 33、冒烟与 H5 回归截图、OpenAPI 快照含 auth）
+- [docs/evidence/w6/README.md](docs/evidence/w6/README.md)：W6 A-F08 上传+抽文本（txt/md/pdf/docx、file_ids 注入对话、H5 选择/拖拽+追问截图）/ A-F09 管理后台三页（强制分页、模型配置、4 张后台截图；OpenAPI 17 paths）
 
 已完成：W1 分层 / 规范 / OpenAPI / Compose 编排；C-F09 多环境配置规范与 env 模板（dev/prod 隔离 + 密钥管理）。CI（W7）、组件（W14）随周补充。
