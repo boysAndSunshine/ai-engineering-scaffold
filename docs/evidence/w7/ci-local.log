@@ -1,0 +1,135 @@
+
+==> [1/8] C: template-test (pytest)
+..                                                                       [100%]
+=============================== warnings summary ===============================
+../../../../.venv/lib/python3.13/site-packages/fastapi/testclient.py:1
+  /Users/scott/WorkBuddy/ai-job-portfolio/.venv/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2 passed, 1 warning in 0.14s
+
+==> [2/8] C: compose-config (docker compose config -q)
+
+==> [3/8] C: standards-check
+standards ok
+
+==> [4/8] A: backend-test (pytest)
+................................................                         [100%]
+48 passed in 0.34s
+
+==> [5/8] A: frontend lint + type-check + format:check + build:h5
+
+> ai-assistant-frontend@0.1.0 lint
+> eslint .
+
+
+> ai-assistant-frontend@0.1.0 type-check
+> vue-tsc --noEmit
+
+
+> ai-assistant-frontend@0.1.0 format:check
+> prettier --check .
+
+Checking formatting...
+All matched files use Prettier code style!
+
+> ai-assistant-frontend@0.1.0 build:h5
+> uni build
+
+Compiler version: 5.39（vue3）
+Compiling...
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+79 │ @import "@/styles/tokens.scss";
+   │         ^^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    src/subpackages/about/index.vue 79:9  root stylesheet
+
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+79 │ @import "@/styles/tokens.scss";
+   │         ^^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    src/pages/index/index.vue 79:9  root stylesheet
+
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+79 │ @import "@/styles/tokens.scss";
+   │         ^^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    src/components/MarkdownView.vue 79:9  root stylesheet
+
+DEPRECATION WARNING [legacy-js-api]: The legacy JS API is deprecated and will be removed in Dart Sass 2.0.0.
+
+More info: https://sass-lang.com/d/legacy-js-api
+
+DEPRECATION WARNING [import]: Sass @import rules are deprecated and will be removed in Dart Sass 3.0.0.
+
+More info and automated migrator: https://sass-lang.com/d/import
+
+   ╷
+79 │ @import "@/styles/tokens.scss";
+   │         ^^^^^^^^^^^^^^^^^^^^^^
+   ╵
+    src/components/MarkdownInline.vue 79:9  root stylesheet
+
+
+欢迎将web站点部署到uniCloud前端网页托管平台，高速、免费、安全、省心，详见：https://uniapp.dcloud.io/uniCloud/hosting
+DONE  Build complete.
+
+==> [6/8] A: admin build
+
+> ai-assistant-admin@0.1.0 build
+> vue-tsc --noEmit && vite build
+
+vite v5.4.21 building for production...
+transforming...
+✓ 1601 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                     0.40 kB │ gzip:   0.31 kB
+dist/assets/index-CwRScghR.css    366.96 kB │ gzip:  49.39 kB
+dist/assets/index-CBbkTtyf.js   1,045.63 kB │ gzip: 343.48 kB
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+✓ built in 2.13s
+
+==> [7/8] A: desktop-check (node --check)
+desktop syntax ok
+
+==> [8/8] B: backend-test (pytest)
+..                                                                       [100%]
+=============================== warnings summary ===============================
+../../.venv/lib/python3.13/site-packages/fastapi/testclient.py:1
+  /Users/scott/WorkBuddy/ai-job-portfolio/.venv/lib/python3.13/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+2 passed, 1 warning in 0.14s
+
+CI LOCAL: ALL GREEN

@@ -16,7 +16,8 @@ ai-engineering-scaffold/
 ├── templates/env/            # 多环境配置模板（.env.development / .env.production，C-F09）
 ├── components/               # 可复用组件（W14 抽 3 组件）
 ├── docker/                   # Compose 编排（MySQL / Redis / Qdrant）
-├── .github/workflows/        # CI（W7 起）
+├── scripts/ci-local.sh       # 本地等效 CI（C-F05）
+├── .github/workflows/ci.yml  # GitHub Actions（C-F05）
 ├── .githooks/                # commit-msg 校验钩子
 ├── .github/PULL_REQUEST_TEMPLATE.md
 └── AGENTS.md
@@ -29,6 +30,7 @@ ai-engineering-scaffold/
 - Git 协作：[docs/standards/git-workflow.md](docs/standards/git-workflow.md)
 - OpenAPI：[docs/standards/openapi.md](docs/standards/openapi.md)
 - 环境与密钥：[docs/standards/environment-config.md](docs/standards/environment-config.md)
+- CI 与分支保护：[docs/standards/ci.md](docs/standards/ci.md)
 
 ## 验收证据
 
@@ -36,5 +38,6 @@ ai-engineering-scaffold/
 - [docs/evidence/w4/README.md](docs/evidence/w4/README.md)：W4 A-F06 多端适配（平台抽象层 / 设计令牌 / 分包 / 三端编译数据 + H5 回归截图 + OpenAPI 快照）
 - [docs/evidence/w5/README.md](docs/evidence/w5/README.md)：W5 A-F07 Markdown+高亮 / A-F11 先体验后登录+JWT / C-F09 环境配置（pytest 33、冒烟与 H5 回归截图、OpenAPI 快照含 auth）
 - [docs/evidence/w6/README.md](docs/evidence/w6/README.md)：W6 A-F08 上传+抽文本（txt/md/pdf/docx、file_ids 注入对话、H5 选择/拖拽+追问截图）/ A-F09 管理后台三页（强制分页、模型配置、4 张后台截图；OpenAPI 17 paths）
+- [docs/evidence/w7/README.md](docs/evidence/w7/README.md)：W7 A-F10 Electron（运行截图 + 快捷键/通知/本地文件桥接）/ C-F05 CI 三仓库 workflow（本地等效 8 步全绿）/ A 回归 35/35 / 135 秒四段演示脚本
 
-已完成：W1 分层 / 规范 / OpenAPI / Compose 编排；C-F09 多环境配置规范与 env 模板（dev/prod 隔离 + 密钥管理）。CI（W7）、组件（W14）随周补充。
+已完成：W1 分层 / 规范 / OpenAPI / Compose 编排；C-F09 环境配置模板；C-F05 CI 流水线与分支保护规范（W7）；组件（W14）随周补充。

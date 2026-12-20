@@ -1,0 +1,38 @@
+PASS | health 200
+PASS | /docs 200
+PASS | 404 统一 ErrorResponse | {'code': 404, 'message': 'Not Found', 'detail': None}
+PASS | 注册 A 201 | {"access_token":"eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJzdWIiOiI5IiwidXNlcm5hbWUiOiJyZWdfYV82NzFjY2EiLCJpYXQiOjE3OTc3Nz
+PASS | 注册返回 access_token
+PASS | 重复注册 409
+PASS | 错误密码 401
+PASS | 登录 200
+PASS | /auth/me 200
+PASS | /auth/me 无 token 401
+PASS | 注册 B 201
+PASS | 新建会话 201
+PASS | 会话列表含新建
+PASS | PUT 重命名 200
+PASS | 会话分页边界 page_size=51 → 422
+PASS | 会话越权读取 404
+PASS | 会话越权改名 404
+PASS | 上传 txt 201 | {"id":6,"filename":"reg_doc.txt","extension":".txt","content_type":"text/plain","size_bytes":89,"text_length":43,"previe
+PASS | 抽取文本长度 > 0 | 43
+PASS | 文件越权读取 404
+PASS | 不支持类型 415
+PASS | 空文件 422
+PASS | 文件分页边界 422
+PASS | SSE 状态 200 且事件顺序 meta→delta*→done | ['meta', 'delta', 'done']
+PASS | done 带 assistant_message_id
+PASS | 附件问答引用文档内容（REG-2026 + 陈默） | 项目代号：REG-2026；负责人：陈默。
+INFO | 附件问答耗时 0.8s
+PASS | 同会话追问引用文档（2026-07-01） | 验收日期是 2026-07-01。
+PASS | 对话越权引用他人文件 404
+PASS | 会话历史落库 6 条（3 问 3 答） | 6
+PASS | admin 无口令 401
+PASS | admin 会话列表 200 且含数据
+PASS | admin 分页边界 page_size=51 → 422
+PASS | admin 用户列表含回归用户
+PASS | admin 模型配置 GET 200
+PASS | 软删除创建的会话 204 | [28]
+
+SUMMARY 35/35 passed
