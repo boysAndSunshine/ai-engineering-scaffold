@@ -8,7 +8,10 @@
 ```bash
 # 在模板目录内冒烟（依赖装在共享 venv：工作区根 .venv）
 cd templates/backend-fastapi
-../../../.venv/bin/uvicorn app.main:app --port 8000
+../../../../.venv/bin/uvicorn app.main:app --port 8000
+
+# 模板内测试（pytest）
+../../../../.venv/bin/python -m pytest -q
 
 # 验证
 curl http://127.0.0.1:8000/health        # {"status":"ok","version":"0.1.0"}
@@ -30,4 +33,4 @@ curl http://127.0.0.1:8000/no-such-route # {"code":404,"message":"Not Found","de
 2. 新增业务路由放 `app/api/v1/`，并在 `app/api/v1/__init__.py` 聚合
 3. 新错误通过异常处理链自动转换，禁止在路由里手拼错误 JSON（见 `docs/standards/openapi.md`）
 
-待补（随周迭代）：`tests/`（pytest）、`db/` 连接管理、日志与中间件。
+待补（随周迭代）：`db/` 连接管理、日志与中间件。

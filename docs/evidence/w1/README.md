@@ -1,6 +1,6 @@
 # W1 验收证据（基建启动）
 
-- 归档日期：2026-12-19（W1D4）
+- 归档日期：2026-12-19（W1D4）；复验日期：2026-12-20（W1D5）
 - 覆盖：C-F01 ~ C-F04、AGENTS.md、Python + FastAPI 最小闭环
 - 结论：W1 三条检验点全部通过
 
@@ -14,8 +14,9 @@
 
 ## 归档文件
 
-- `openapi-ai-assistant.json` — A 仓库 OpenAPI（`AI Assistant API` v1.0.0，6 条路径）
-- `openapi-rag-knowledge-base.json` — B 仓库 OpenAPI（`RAG Knowledge Base API` v1.0.0，2 条路径）
+- `openapi-ai-assistant.json` — A 仓库 OpenAPI（`AI Assistant API` v1.0.0，6 条路径）← W1 时点存档
+- `openapi-rag-knowledge-base.json` — B 仓库 OpenAPI（`RAG Knowledge Base API` v1.0.0，2 条路径）← W1 时点存档
+- `verification-2026-12-20.md` — W1D5 终检复验记录：C-F01 分层审计（api 层直调 repositories 已收敛到 service）、C-F02 命令实测、C-F03 OpenAPI 与 w5 快照零漂移
 
 ## 复核命令（在 workspace 根执行）
 

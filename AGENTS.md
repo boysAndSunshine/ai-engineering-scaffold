@@ -18,5 +18,5 @@
 - 已启用校验：`git config core.hooksPath .githooks`
 
 ## 测试命令
-- 模板内测试：`cd templates/backend-fastapi && ../../../.venv/bin/python -m pytest`
+- 模板内测试：`cd templates/backend-fastapi && ../../../../.venv/bin/python -m pytest`
 - 根级无测试；CI 接入后由 workflow 统一执行
