@@ -1,0 +1,751 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "RAG Knowledge Base API",
+    "description": "企业知识库 RAG 问答服务：解析切片、向量检索与带引用回答（W9+ 迭代接入）",
+    "version": "1.0.0"
+  },
+  "paths": {
+    "/api/v1/health": {
+      "get": {
+        "tags": [
+          "system"
+        ],
+        "summary": "健康检查",
+        "description": "返回服务存活状态与版本号，用于部署探活与联调自检。",
+        "operationId": "health_api_v1_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "服务内部错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/documents/parse": {
+      "post": {
+        "tags": [
+          "documents"
+        ],
+        "summary": "上传文档并解析切片",
+        "description": "支持 PDF / Word(docx) / TXT / MD：校验 → 抽取文本 → 清洗 → 语义边界切片（400~800 token，overlap 50~100）→ 写入 chunks 表。",
+        "operationId": "parse_document_api_v1_documents_parse_post",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "$ref": "#/components/schemas/Body_parse_document_api_v1_documents_parse_post"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DocumentParseResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "文件类型不支持 / 空文件 / 文本抽取失败",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "413": {
+            "description": "文件超过大小上限",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "服务内部错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/documents/{doc_id}/chunks": {
+      "get": {
+        "tags": [
+          "documents"
+        ],
+        "summary": "查询文档切片",
+        "description": "按 doc_id 返回已落库的全部切片（chunk_index 正序）。",
+        "operationId": "get_document_chunks_api_v1_documents__doc_id__chunks_get",
+        "parameters": [
+          {
+            "name": "doc_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "title": "Doc Id"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ChunkListResponse"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "文档切片不存在",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "服务内部错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/retrieval/search": {
+      "post": {
+        "tags": [
+          "retrieval"
+        ],
+        "summary": "语义检索 Top-K",
+        "description": "问题向量化（Embedding）→ Qdrant 余弦相似度 Top-K 检索，返回切片正文、分数与溯源元数据；支持 kb_id 过滤。",
+        "operationId": "search_api_v1_retrieval_search_post",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/RetrievalSearchRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RetrievalSearchResponse"
+                }
+              }
+            }
+          },
+          "502": {
+            "description": "Embedding 服务调用失败",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "向量库不可用",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "服务内部错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "422": {
+            "description": "Validation Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HTTPValidationError"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/health": {
+      "get": {
+        "tags": [
+          "system"
+        ],
+        "summary": "健康检查",
+        "description": "返回服务存活状态与版本号，用于部署探活与联调自检。",
+        "operationId": "health_health_get",
+        "responses": {
+          "200": {
+            "description": "Successful Response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/HealthResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "服务内部错误",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "Body_parse_document_api_v1_documents_parse_post": {
+        "properties": {
+          "file": {
+            "type": "string",
+            "format": "binary",
+            "contentMediaType": "application/octet-stream",
+            "title": "File",
+            "description": "PDF / Word(docx) / TXT / MD 文件"
+          },
+          "kb_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Kb Id",
+            "description": "知识库 ID（可选，W12 归属校验用）"
+          }
+        },
+        "type": "object",
+        "required": [
+          "file"
+        ],
+        "title": "Body_parse_document_api_v1_documents_parse_post"
+      },
+      "ChunkItem": {
+        "properties": {
+          "index": {
+            "type": "integer",
+            "title": "Index",
+            "description": "文档内切片序号（从 0 开始）",
+            "examples": [
+              0
+            ]
+          },
+          "token_count": {
+            "type": "integer",
+            "title": "Token Count",
+            "description": "估算 token 数",
+            "examples": [
+              612
+            ]
+          },
+          "content": {
+            "type": "string",
+            "title": "Content",
+            "description": "切片正文（含 overlap）"
+          }
+        },
+        "type": "object",
+        "required": [
+          "index",
+          "token_count",
+          "content"
+        ],
+        "title": "ChunkItem",
+        "description": "单个切片。"
+      },
+      "ChunkListResponse": {
+        "properties": {
+          "doc_id": {
+            "type": "string",
+            "title": "Doc Id",
+            "description": "文档 ID"
+          },
+          "chunk_count": {
+            "type": "integer",
+            "title": "Chunk Count",
+            "description": "切片数量"
+          },
+          "chunks": {
+            "items": {
+              "$ref": "#/components/schemas/ChunkItem"
+            },
+            "type": "array",
+            "title": "Chunks",
+            "description": "切片列表（按序号正序）"
+          }
+        },
+        "type": "object",
+        "required": [
+          "doc_id",
+          "chunk_count",
+          "chunks"
+        ],
+        "title": "ChunkListResponse",
+        "description": "按 doc_id 查询切片列表的响应。"
+      },
+      "DocumentParseResponse": {
+        "properties": {
+          "doc_id": {
+            "type": "string",
+            "title": "Doc Id",
+            "description": "文档 ID（uuid hex）",
+            "examples": [
+              "9f1c..."
+            ]
+          },
+          "filename": {
+            "type": "string",
+            "title": "Filename",
+            "description": "原始文件名",
+            "examples": [
+              "员工手册.pdf"
+            ]
+          },
+          "file_type": {
+            "type": "string",
+            "title": "File Type",
+            "description": "文件类型：pdf / docx / txt / md",
+            "examples": [
+              "pdf"
+            ]
+          },
+          "text_length": {
+            "type": "integer",
+            "title": "Text Length",
+            "description": "清洗后正文字符数",
+            "examples": [
+              8421
+            ]
+          },
+          "total_tokens": {
+            "type": "integer",
+            "title": "Total Tokens",
+            "description": "清洗后正文估算 token 总数",
+            "examples": [
+              5210
+            ]
+          },
+          "chunk_count": {
+            "type": "integer",
+            "title": "Chunk Count",
+            "description": "切片数量",
+            "examples": [
+              8
+            ]
+          },
+          "chunks": {
+            "items": {
+              "$ref": "#/components/schemas/ChunkItem"
+            },
+            "type": "array",
+            "title": "Chunks",
+            "description": "切片列表（按序号正序）"
+          }
+        },
+        "type": "object",
+        "required": [
+          "doc_id",
+          "filename",
+          "file_type",
+          "text_length",
+          "total_tokens",
+          "chunk_count",
+          "chunks"
+        ],
+        "title": "DocumentParseResponse",
+        "description": "文档上传 → 解析 → 清洗 → 切片 → 落库 的结果。"
+      },
+      "ErrorResponse": {
+        "properties": {
+          "code": {
+            "type": "integer",
+            "title": "Code",
+            "description": "HTTP 状态码",
+            "examples": [
+              404
+            ]
+          },
+          "message": {
+            "type": "string",
+            "title": "Message",
+            "description": "错误信息",
+            "examples": [
+              "Not Found"
+            ]
+          },
+          "detail": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Detail",
+            "description": "可选详细说明"
+          }
+        },
+        "type": "object",
+        "required": [
+          "code",
+          "message"
+        ],
+        "title": "ErrorResponse",
+        "description": "统一错误响应（HTTPException / 校验失败 / 未捕获异常）。"
+      },
+      "HTTPValidationError": {
+        "properties": {
+          "detail": {
+            "items": {
+              "$ref": "#/components/schemas/ValidationError"
+            },
+            "type": "array",
+            "title": "Detail"
+          }
+        },
+        "type": "object",
+        "title": "HTTPValidationError"
+      },
+      "HealthResponse": {
+        "properties": {
+          "status": {
+            "type": "string",
+            "title": "Status",
+            "description": "服务状态",
+            "default": "ok",
+            "examples": [
+              "ok"
+            ]
+          },
+          "version": {
+            "type": "string",
+            "title": "Version",
+            "description": "应用版本",
+            "examples": [
+              "1.0.0"
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "version"
+        ],
+        "title": "HealthResponse",
+        "description": "健康检查响应。"
+      },
+      "RetrievalHit": {
+        "properties": {
+          "chunk_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Chunk Id",
+            "description": "切片 ID",
+            "examples": [
+              12
+            ]
+          },
+          "doc_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Doc Id",
+            "description": "文档 ID"
+          },
+          "kb_id": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Kb Id",
+            "description": "所属知识库 ID"
+          },
+          "chunk_index": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Chunk Index",
+            "description": "文档内切片序号",
+            "examples": [
+              0
+            ]
+          },
+          "filename": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Filename",
+            "description": "来源文件名",
+            "examples": [
+              "员工手册.pdf"
+            ]
+          },
+          "content": {
+            "type": "string",
+            "title": "Content",
+            "description": "切片正文"
+          },
+          "score": {
+            "type": "number",
+            "title": "Score",
+            "description": "余弦相似度分数",
+            "examples": [
+              0.8231
+            ]
+          }
+        },
+        "type": "object",
+        "required": [
+          "content",
+          "score"
+        ],
+        "title": "RetrievalHit",
+        "description": "一条检索命中的切片（含溯源元数据与相似度）。"
+      },
+      "RetrievalSearchRequest": {
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 1000,
+            "minLength": 1,
+            "title": "Query",
+            "description": "用户问题",
+            "examples": [
+              "公司的年假有几天？"
+            ]
+          },
+          "top_k": {
+            "type": "integer",
+            "maximum": 20.0,
+            "minimum": 1.0,
+            "title": "Top K",
+            "description": "返回 Top-K 切片",
+            "default": 5
+          },
+          "kb_id": {
+            "anyOf": [
+              {
+                "type": "string",
+                "maxLength": 64
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "title": "Kb Id",
+            "description": "按知识库过滤（可选）"
+          }
+        },
+        "type": "object",
+        "required": [
+          "query"
+        ],
+        "title": "RetrievalSearchRequest",
+        "description": "语义检索请求：问题 + Top-K + 可选知识库过滤。"
+      },
+      "RetrievalSearchResponse": {
+        "properties": {
+          "query": {
+            "type": "string",
+            "title": "Query",
+            "description": "原始问题"
+          },
+          "top_k": {
+            "type": "integer",
+            "title": "Top K",
+            "description": "请求的 Top-K"
+          },
+          "result_count": {
+            "type": "integer",
+            "title": "Result Count",
+            "description": "实际命中条数"
+          },
+          "results": {
+            "items": {
+              "$ref": "#/components/schemas/RetrievalHit"
+            },
+            "type": "array",
+            "title": "Results",
+            "description": "Top-K 检索结果（按分数降序）"
+          }
+        },
+        "type": "object",
+        "required": [
+          "query",
+          "top_k",
+          "result_count",
+          "results"
+        ],
+        "title": "RetrievalSearchResponse",
+        "description": "语义检索响应。"
+      },
+      "ValidationError": {
+        "properties": {
+          "loc": {
+            "items": {
+              "anyOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "integer"
+                }
+              ]
+            },
+            "type": "array",
+            "title": "Location"
+          },
+          "msg": {
+            "type": "string",
+            "title": "Message"
+          },
+          "type": {
+            "type": "string",
+            "title": "Error Type"
+          },
+          "input": {
+            "title": "Input"
+          },
+          "ctx": {
+            "type": "object",
+            "title": "Context"
+          }
+        },
+        "type": "object",
+        "required": [
+          "loc",
+          "msg",
+          "type"
+        ],
+        "title": "ValidationError"
+      }
+    }
+  },
+  "tags": [
+    {
+      "name": "system",
+      "description": "系统健康检查与运行状态"
+    },
+    {
+      "name": "documents",
+      "description": "文档解析与切片（B-F01 / B-F02）"
+    },
+    {
+      "name": "retrieval",
+      "description": "语义检索（B-F04）：问题向量化 + Qdrant Top-K"
+    }
+  ]
+}
