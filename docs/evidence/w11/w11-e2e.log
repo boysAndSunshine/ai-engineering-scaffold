@@ -1,0 +1,54 @@
+=== 1. 上传解析 5 篇 demo 文档 ===
+  产品定价与售后政策.md: doc_id=672ce426098f chunks=5 tokens=2953
+  信息安全规范.md: doc_id=0e3d1fab4324 chunks=5 tokens=3031
+  员工休假与考勤制度.md: doc_id=ff81ef9a739b chunks=5 tokens=2987
+  差旅与报销制度.md: doc_id=0a759d8713f8 chunks=4 tokens=2927
+  新员工入职与转正指南.md: doc_id=85c305ab4642 chunks=5 tokens=3017
+=== 2. 重建索引幂等（同一范围连续两次） ===
+  reindex#1: {"document_count": 5, "chunk_count": 24, "indexed_count": 24, "collection": "rag_chunks", "dim": 1024, "recreated": false}
+  reindex#2: {"document_count": 5, "chunk_count": 24, "indexed_count": 24, "collection": "rag_chunks", "dim": 1024, "recreated": false}
+  status: {"kb_id": "demo-kb", "document_count": 5, "chunk_count": 24, "vector_count": 24, "collection": "rag_chunks", "dim": 1024, "index_ready": true, "min_score": 0.5, "embedding_model": "BAAI/bge-m3", "llm_model": "deepseek-flash"}
+=== 3. 后台 CRUD：列表 / 详情 ===
+  documents=5 detail=产品定价与售后政策.md chunks=5
+=== 4. B-F05 带引用回答（3 道域内问题） ===
+  Q: 年假有几天？
+  A: 根据参考资料[1]，年假天数按司龄划分：
+
+- 正式员工入职满一年后，享受带薪年假 [1]
+- 司龄一至三年：每年 5 天 [1]
+- 司龄三至五年：每年 10 天 [1]
+- 司龄五年以上：每年 15 天 [1]
+
+补充：年假以自然年为周期计算，当年未休完的部分最多可结转 3 天至次年第一季度，逾期作废 [1]。
+  citations=['员工休假与考勤制度.md', '员工休假与考勤制度.md', '员工休假与考勤制度.md', '员工休假与考勤制度.md', '员工休假与考勤制度.md'] refused=False top_score=0.62104475
+  Q: 出差住宿标准是多少？
+  A: 根据参考资料，出差住宿标准按城市分级执行：
+
+- 一线城市：每晚不超过六百元 [1]
+- 省会城市：每晚不超过四百五十元 [1]
+- 其他城市：每晚不超过三百五十元 [1]
+- 境外住宿：每晚不超过一百五十美元或等值当地货币 [2]
+
+因个人原因产生的超标准住宿差价由员工自行承担 [1]。
+  citations=['差旅与报销制度.md', '差旅与报销制度.md', '员工休假与考勤制度.md', '差旅与报销制度.md', '员工休假与考勤制度.md'] refused=False top_score=0.66648245
+  Q: 新员工入职要提交哪些材料？
+  A: 根据参考资料，新员工入职需提交以下材料：
+
+- 通过入职系统提交身份证正反面、学历学位证书、离职证明、体检报告与本人银行卡信息 [1]。
+- 入职当天须携带身份证原件用于核验 [1]。
+- 办理社保与住房公积金登记时，需提供身份证复印件、户口本复印件与一寸证件照，并填写参保信息登记表 [2]。
+- 材料暂时不全的可先入职后补交，但学历证明与离职证明应在入职后十个工作日内补齐 [4]。
+  citations=['新员工入职与转正指南.md', '新员工入职与转正指南.md', '新员工入职与转正指南.md', '新员工入职与转正指南.md', '新员工入职与转正指南.md'] refused=False top_score=0.715979
+=== 5. B-F05 无依据兜底拒答（3 道域外问题） ===
+  Q: 如何发射火箭？ -> refused=True top_score=0.37797457 answer=根据现有知识库资料，无法回答该问题。
+  Q: 量子计算的原理是什么？ -> refused=True top_score=0.37320727 answer=根据现有知识库资料，无法回答该问题。
+  Q: 明天股票会涨吗？ -> refused=True top_score=0.41180623 answer=根据现有知识库资料，无法回答该问题。
+=== 6. 后台删除文档 + 向量同步清理 ===
+  deleted_chunks=5 vectors 24 -> 19 docs 5 -> 4
+=== 7. 全量 recreate 重建索引幂等 ===
+  recreate#1: {"document_count": 4, "chunk_count": 19, "indexed_count": 19, "collection": "rag_chunks", "dim": 1024, "recreated": true}
+  recreate#2: {"document_count": 4, "chunk_count": 19, "indexed_count": 19, "collection": "rag_chunks", "dim": 1024, "recreated": true}
+=== 8. 后台静态页同源托管 ===
+  GET / -> 200, title present=True
+
+ALL W11 E2E CHECKS PASSED
